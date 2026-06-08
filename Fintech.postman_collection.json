@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "Fintech Challenge",
+    "description": "Coleccion completa con un ejemplo por cada endpoint expuesto por cliente-service y cuenta-service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Clientes - Listar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{clienteService}}/clientes?page=0&size=20",
+              "host": ["{{clienteService}}"],
+              "path": ["clientes"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Clientes - Crear",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Ana Perez\",\n  \"genero\": \"F\",\n  \"edad\": 29,\n  \"identificacion\": \"1122334455\",\n  \"direccion\": \"Quito Centro\",\n  \"telefono\": \"0999999999\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}" },
+            "url": { "raw": "{{clienteService}}/clientes", "host": ["{{clienteService}}"], "path": ["clientes"] }
+          }
+        },
+        {
+          "name": "Clientes - Obtener por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{clienteService}}/clientes/1",
+              "host": ["{{clienteService}}"],
+              "path": ["clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Clientes - Actualizar (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Ana Perez\",\n  \"genero\": \"F\",\n  \"edad\": 30,\n  \"identificacion\": \"1122334455\",\n  \"direccion\": \"Quito Norte\",\n  \"telefono\": \"0988888888\",\n  \"contrasena\": \"5678\",\n  \"estado\": true\n}" },
+            "url": {
+              "raw": "{{clienteService}}/clientes/1",
+              "host": ["{{clienteService}}"],
+              "path": ["clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Clientes - Actualizar parcial (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"direccion\": \"Otavalo sn y principal\",\n  \"telefono\": \"098254785\"\n}" },
+            "url": {
+              "raw": "{{clienteService}}/clientes/1",
+              "host": ["{{clienteService}}"],
+              "path": ["clientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Clientes - Eliminar",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{clienteService}}/clientes/1",
+              "host": ["{{clienteService}}"],
+              "path": ["clientes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "Cuentas - Listar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cuentaService}}/cuentas?page=0&size=20",
+              "host": ["{{cuentaService}}"],
+              "path": ["cuentas"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cuentas - Crear",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"numeroCuenta\": \"585545\",\n  \"tipoCuenta\": \"CORRIENTE\",\n  \"saldoInicial\": 1000.00,\n  \"estado\": true,\n  \"clienteId\": 1\n}" },
+            "url": { "raw": "{{cuentaService}}/cuentas", "host": ["{{cuentaService}}"], "path": ["cuentas"] }
+          }
+        },
+        {
+          "name": "Cuentas - Obtener por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cuentaService}}/cuentas/1",
+              "host": ["{{cuentaService}}"],
+              "path": ["cuentas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Cuentas - Actualizar (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"numeroCuenta\": \"585545\",\n  \"tipoCuenta\": \"AHORROS\",\n  \"saldoInicial\": 1000.00,\n  \"estado\": true,\n  \"clienteId\": 1\n}" },
+            "url": {
+              "raw": "{{cuentaService}}/cuentas/1",
+              "host": ["{{cuentaService}}"],
+              "path": ["cuentas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Cuentas - Actualizar parcial (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"tipoCuenta\": \"AHORROS\",\n  \"estado\": false\n}" },
+            "url": {
+              "raw": "{{cuentaService}}/cuentas/1",
+              "host": ["{{cuentaService}}"],
+              "path": ["cuentas", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movimientos",
+      "item": [
+        {
+          "name": "Movimientos - Listar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cuentaService}}/movimientos?page=0&size=20",
+              "host": ["{{cuentaService}}"],
+              "path": ["movimientos"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Movimientos - Crear (deposito)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"cuentaId\": 1,\n  \"fecha\": \"2026-01-15\",\n  \"valor\": 600.00\n}" },
+            "url": { "raw": "{{cuentaService}}/movimientos", "host": ["{{cuentaService}}"], "path": ["movimientos"] }
+          }
+        },
+        {
+          "name": "Movimientos - Crear (retiro)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"cuentaId\": 1,\n  \"fecha\": \"2026-01-16\",\n  \"valor\": -575.00\n}" },
+            "url": { "raw": "{{cuentaService}}/movimientos", "host": ["{{cuentaService}}"], "path": ["movimientos"] }
+          }
+        },
+        {
+          "name": "Movimientos - Obtener por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cuentaService}}/movimientos/1",
+              "host": ["{{cuentaService}}"],
+              "path": ["movimientos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Movimientos - Actualizar (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fecha\": \"2026-01-20\"\n}" },
+            "url": {
+              "raw": "{{cuentaService}}/movimientos/1",
+              "host": ["{{cuentaService}}"],
+              "path": ["movimientos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Movimientos - Actualizar parcial (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fecha\": \"2026-01-20\"\n}" },
+            "url": {
+              "raw": "{{cuentaService}}/movimientos/1",
+              "host": ["{{cuentaService}}"],
+              "path": ["movimientos", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "item": [
+        {
+          "name": "Reportes - Estado de Cuenta",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cuentaService}}/reportes?fechaInicio=2026-01-01&fechaFin=2026-01-31&identificacion=0203040506",
+              "host": ["{{cuentaService}}"],
+              "path": ["reportes"],
+              "query": [
+                { "key": "fechaInicio", "value": "2026-01-01" },
+                { "key": "fechaFin", "value": "2026-01-31" },
+                { "key": "identificacion", "value": "0203040506" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "clienteService", "value": "http://localhost:8081" },
+    { "key": "cuentaService", "value": "http://localhost:8082" }
+  ]
+}

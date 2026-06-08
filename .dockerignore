@@ -1,0 +1,20 @@
+# Build outputs
+**/target/
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+
+# VCS
+.git/
+.gitignore
+
+# Maven wrapper (not used inside the image; Maven comes from the base image)
+**/.mvn/
+**/mvnw
+**/mvnw.cmd
+
+# OS files
+.DS_Store
+Thumbs.db
